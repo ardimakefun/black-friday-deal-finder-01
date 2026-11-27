@@ -1,4 +1,7 @@
-// Friday Find — a Black Friday deal finder (Node 22, standard library only).
+// Friday Find — 21 verified Black Friday deals, 5 true lows, checked 27 Nov 2026
+// (Node 22, standard library only).
+//
+// dossier.json is written byte-for-byte by the vendored make.fun library.
 //
 // The site lives in app/ beside this file: plain static files a browser opens at
 // app/index.html (ES modules, CSS, no build step), its deals held in its own
