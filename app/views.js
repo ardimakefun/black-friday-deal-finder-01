@@ -41,8 +41,8 @@ export function listPage(all, shown, state, stores, categories) {
   return `<section class="intro">
   <h1>Black Friday deals, checked by hand</h1>
   <p>${all.length} verified deals from ${stores.length} stores. Every price was read at the
-  store or in a deals source that names the store, on 27 November 2026 — sale price,
-  usual price and check time on every card. A <strong>True low</strong> is the lowest
+  store or in a deals source that names the store, on 27 November 2026, for Black Friday
+  and Cyber Monday — sale price, usual price and check time on every card. A <strong>True low</strong> is the lowest
   price seen for that product; a <strong>Strong price</strong> is near the lowest;
   a <strong>Routine sale</strong> is an ordinary discount.</p>
   <ul class="stats">
@@ -94,7 +94,7 @@ export function howPage() {
     products with a real sale price and a usual price.</li>
     <li><strong>Check.</strong> Each price is read at the store named, or in a deals source
     that names the store and both prices. The time of the check is recorded on the deal.</li>
-    <li><strong>Judge.</strong> The discount is computed from the two prices. A deal is
+    <li><strong>Verdict.</strong> The discount is computed from the two prices. A deal is
     marked a <strong>True low</strong> only when the source shows it as the lowest price
     seen; <strong>Strong price</strong> when it is near the lowest; otherwise
     <strong>Routine sale</strong>.</li>
