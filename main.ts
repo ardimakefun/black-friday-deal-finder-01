@@ -1,4 +1,4 @@
-// Friday Find — 21 verified Black Friday deals, 5 true lows, checked 27 Nov 2026
+// Friday Find — 23 verified Black Friday deals, 5 true lows, checked 27 Nov 2026
 // (Node 22, standard library only).
 //
 // dossier.json is written byte-for-byte by the vendored make.fun library.
