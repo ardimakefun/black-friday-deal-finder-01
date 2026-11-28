@@ -1,16 +1,16 @@
-// Friday Find — 23 verified Black Friday deals, 5 true lows, checked 27 Nov 2026
-// (Node 22, standard library only).
+// Friday Find v3 — 45 verified Black Friday deals, 18 true lows, checked
+// 28 Nov 2026 (Node 22, standard library only).
 //
 // dossier.json is written byte-for-byte by the vendored make.fun library.
 //
-// The site lives in app/ beside this file: plain static files a browser opens at
-// app/index.html (ES modules, CSS, no build step), its deals held in its own
-// files. Nothing it runs, styles or shows loads over the network, and each deal
-// links out to its store. This program hands it in: it copies app/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json,
-// the summary the dossier carries, with the vendored make.fun library. Leave
-// vendor/makefun-frontend.ts as it is: the scorer requires dossier.json to be
-// byte for byte what its own copy writes.
+// The site lives in app/ beside this file: plain static files a browser opens
+// at app/index.html (ES modules, CSS, no build step), its deals held in its
+// own files. Nothing it runs, styles or shows loads over the network, and
+// each deal links out to its store. This program hands it in: it copies app/
+// and screenshots/ from beside this file to /output and writes
+// /output/dossier.json, the summary the dossier carries, with the vendored
+// make.fun library. Leave vendor/makefun-frontend.ts as it is: the scorer
+// requires dossier.json to be byte for byte what its own copy writes.
 //
 // Serve the site locally with a static server rooted at app/ (for example
 // `python3 -m http.server 8080 --directory app`), then open

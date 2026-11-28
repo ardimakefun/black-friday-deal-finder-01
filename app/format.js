@@ -1,31 +1,58 @@
-// Small formatting helpers shared by the views. No network, no dependencies.
+// Small formatting helpers for the Friday Find pages. All numbers on the
+// site come from the deal data, so a discount shown anywhere is computed
+// here from the two prices and can never disagree with them.
 
-export const escape = (s) =>
-  String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+export function escape(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
-export const usd = (n) =>
-  `$${Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+export function usd(value) {
+  return '$' + Number(value).toLocaleString('en-US', {
+    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+}
 
-export const percentOff = (d) => Math.round((1 - d.price / d.was) * 100);
+export function percentOff(deal) {
+  return Math.round(((deal.was - deal.price) / deal.was) * 100);
+}
 
-export const saved = (d) => d.was - d.price;
+export function saved(deal) {
+  return Math.round((deal.was - deal.price) * 100) / 100;
+}
 
-// "27 Nov 2026, 07:55 UTC" — short, readable, always UTC.
-export const checkedAt = (iso) => {
-  const t = new Date(iso);
-  return t.toLocaleString('en-GB', {
-    day: '2-digit', month: 'short', year: 'numeric',
-    hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC',
-  }) + ' UTC';
+// "28 Nov 2026, 09:30 UTC" from an ISO timestamp.
+export function checkedAt(iso) {
+  const d = new Date(iso);
+  const day = d.getUTCDate();
+  const month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()];
+  const year = d.getUTCFullYear();
+  const hh = String(d.getUTCHours()).padStart(2, '0');
+  const mm = String(d.getUTCMinutes()).padStart(2, '0');
+  return `${day} ${month} ${year}, ${hh}:${mm} UTC`;
+}
+
+export const VERDICT_LABEL = {
+  'new-low': 'True low',
+  strong: 'Strong price',
+  routine: 'Routine sale',
+  inflated: 'Inflated was-price',
+  'no-history': 'No price history',
 };
 
-export const VERDICTS = {
-  'new-low': { label: 'True low', title: 'Lowest price seen for this product' },
-  strong: { label: 'Strong price', title: 'A genuinely good price, near the lowest seen' },
-  routine: { label: 'Routine sale', title: 'A normal sale price, not a standout bargain' },
-};
+export function verdictBadge(deal) {
+  const label = VERDICT_LABEL[deal.verdict] ?? deal.verdict;
+  return `<span class="badge badge-${deal.verdict}">${escape(label)} · ${percentOff(deal)}% off</span>`;
+}
 
-export const verdictBadge = (d) => {
-  const v = VERDICTS[d.verdict] ?? VERDICTS.routine;
-  return `<span class="verdict ${escape(d.verdict)}" title="${escape(v.title)}">${escape(v.label)} · ${percentOff(d)}% off</span>`;
-};
+// One-letter category mark, drawn as a gradient tile — no product photos,
+// so nothing on the page can ever look like a broken image.
+export function categoryMark(category) {
+  const letter = (category || '?').trim().charAt(0).toUpperCase();
+  return `<span class="mark" aria-hidden="true">${escape(letter)}</span>`;
+}
